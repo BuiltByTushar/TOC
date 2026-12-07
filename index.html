@@ -338,7 +338,7 @@ h1 em{color:var(--crimson);font-style:italic}
   align-items:center;
   flex-wrap:wrap;
 }
-.tools button{
+.tools button,.tools a.tool-link{
   display:inline-flex;
   align-items:center;
   gap:5px;
@@ -352,14 +352,17 @@ h1 em{color:var(--crimson);font-style:italic}
   border:1px solid var(--edge);
   border-radius:3px;
   padding:4px 11px;
+  text-decoration:none;
   cursor:pointer;
   box-shadow:0 1px 2px var(--shadow-color),inset 0 1px 0 var(--sheen);
   transition:background-color .15s,color .15s,border-color .15s,transform .1s;
 }
-.tools button svg{width:13px;height:13px;flex-shrink:0;stroke:var(--teal);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
-.tools button:hover{background:var(--crimson);color:var(--card);border-color:var(--crimson)}
-.tools button:hover svg{stroke:var(--card)}
-@media (prefers-reduced-motion:no-preference){.tools button:active{transform:translateY(1px)}}
+.tools a.tool-link{color:var(--crimson);border-color:color-mix(in oklab,var(--crimson) 55%,var(--edge))}
+.tools button svg,.tools a.tool-link svg{width:13px;height:13px;flex-shrink:0;stroke:var(--teal);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
+.tools a.tool-link svg{stroke:var(--crimson)}
+.tools button:hover,.tools a.tool-link:hover{background:var(--crimson);color:var(--card);border-color:var(--crimson)}
+.tools button:hover svg,.tools a.tool-link:hover svg{stroke:var(--card)}
+@media (prefers-reduced-motion:no-preference){.tools button:active,.tools a.tool-link:active{transform:translateY(1px)}}
 
 /* Dual-state theme button visibility without JS flash */
 .tools .th-light{display:none}
@@ -496,7 +499,7 @@ nav[role="tablist"]{
   }
 }
 
-.tab:focus-visible,.tools button:focus-visible,summary:focus-visible,a:focus-visible,.sw:focus-visible,.to-top:focus-visible,.qsclear:focus-visible,.btn-reset-progress:focus-visible{
+.tab:focus-visible,.tools button:focus-visible,.tools a.tool-link:focus-visible,summary:focus-visible,a:focus-visible,.sw:focus-visible,.to-top:focus-visible,.qsclear:focus-visible,.btn-reset-progress:focus-visible{
   outline:2px solid var(--teal);
   outline-offset:2px;
 }
@@ -1212,9 +1215,9 @@ footer{
   <p class="sub">BCS-252 (2023, 2024, 2025) and BCS-213 (2025–26) · B.Tech 2nd Year · all four papers merged, de-duplicated, solved and repeat-marked</p>
   <div class="stamp-row">
     <span class="stamp">4 Papers Solved · Units I–IV Expanded ✓</span>
-    <span class="quick-cta-note">Includes all 29 PYQs, expanded Units I–IV theory &amp; 114 synced Neso Academy lectures</span>
+    <span class="quick-cta-note">Includes all 29 PYQs, expanded Units I–IV theory, 114 Neso lectures &amp; <a class="xr" href="ppt.html">18 Slide/Book PDFs (ppt.html) ↗</a></span>
   </div>
-  <p class="instructions-note"><b>How to Study This Manuscript:</b> Use the <b>Overview</b> &amp; <b>Repeats</b> tabs to target ×4/×3 Must questions, consult <b>Syllabus</b> for formal proofs &amp; Unit I–IV algorithms absent from single PYQs, and track your video revision inside <b>Videos</b> (@nesoacademy). All state transitions, proofs, and PYQ answers are verified.</p>
+  <p class="instructions-note"><b>How to Study This Manuscript:</b> Use the <b>Overview</b> &amp; <b>Repeats</b> tabs to target ×4/×3 Must questions, consult <b>Syllabus</b> for formal proofs, switch to the companion <a href="ppt.html"><b>Slide &amp; Textbook Compendium (ppt.html)</b></a> for all 18 lecture PDFs (551 pages, 33 worked cards, 64 diagrams), and track your video revision inside <b>Videos</b> (@nesoacademy).</p>
 </header>
 <div class="manuscript-toolbar">
   <div class="search-box">
@@ -1228,6 +1231,7 @@ footer{
     <button type="button" id="co"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4M4 14h8"/></svg><span>Collapse all</span></button>
     <button type="button" id="th" aria-label="Toggle light or dark theme"><span class="th-dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.8A5.5 5.5 0 0 1 6.2 2.5a5.5 5.5 0 1 0 7.3 7.3z"/></svg><span>Dark mode</span></span><span class="th-light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg><span>Parchment</span></span></button>
     <button type="button" id="pr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 5V2h8v3M4 11H2V6h12v5h-2M4 9h8v5H4z"/></svg><span>Print</span></button>
+    <a class="tool-link" href="ppt.html" title="Open companion 18-PDF Slide &amp; Textbook Compendium (551 pages)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h5l1 1.5H13.5v8h-11z"/></svg><span>Slide Compendium ↗</span></a>
   </div>
 </div>
 <div class="scroll-sentinel" aria-hidden="true"></div>
@@ -1240,7 +1244,12 @@ footer{
 <section class="panel" id="syllabus" role="tabpanel">
 <h2>3. Complete Syllabus Compendium &amp; Expanded Theory (Units I–IV)</h2>
 <div class="note"><p><b class="lbl">Complete Exam Reference.</b> This compendium covers <b>every topic in Units I–IV</b>—expanding all definitions, formal proofs, conversion algorithms, closure/decision tables, and worked derivations not isolated in individual PYQ cards. Direct PYQ worked problems remain linked via red stamps (e.g. <a class="xr" href="#A1">A1</a>).</p></div>
+<div class="series-callout">
+  <a class="series-link" href="ppt.html"><b>Companion Slide &amp; Textbook Compendium (ppt.html) ↗</b>All 18 Unit I–IV PDFs (551 pages, 33 unshortened cards, 64 slide diagrams) compiled verbatim.</a>
+  <a class="series-link alt" href="ppt.html#syllabus-map"><b>Open 18-PDF Syllabus Mapping &amp; Checklist →</b>Jump straight to Unit-by-Unit slide mappings, textbook exercises (Ex 4.1–4.41), &amp; Sipser TM diagrams.</a>
+</div>
 <h2>Unit I: Finite Automata, Strings, NFA/ε-NFA &amp; Minimization</h2>
+<p class="hint">Slide Decks &amp; Exercises (2. Three_Concepts_Computation, FiniteAutomata_2, DFA_Exercise Ex 1–5, NFA_Elimination, nfa-to-dfa, dfa_minimize): <a class="xr" href="ppt.html#unit1">ppt.html → Unit I · FA (U1-Q1…U1-Q10) ↗</a></p>
 <article class="q" id="S1"><h3><span class="qn">S1</span>Alphabets, Strings, Languages &amp; Chomsky Hierarchy<span class="tag">UNIT I</span></h3>
 <p class="asked"><i class="lbl">Syllabus:</i> Alphabets, Strings and Languages · Automata and Grammars (Formal Definitions &amp; Hierarchy)</p>
 <p><b class="lbl">Core Building Blocks.</b> An <b>alphabet</b> <span class="m">Σ</span> is a finite, non-empty set of symbols (e.g. <span class="m">{0,1}</span> or <span class="m">{a,b}</span>). A <b>string</b> <span class="m">w</span> is a finite sequence of symbols from <span class="m">Σ</span>. Its length <span class="m">|w|</span> is the count of symbol positions; the empty string <span class="m">ε</span> has length <span class="m">|ε| = 0</span>.</p>
@@ -1306,6 +1315,7 @@ Language of M:   L(M)     = { w ∈ Σ* : δ̂(q₀, w) ∈ F }</div>
 <p>Alternatively, fill the lower-triangular table of unordered pairs <span class="m">{p, q}</span>: mark <span class="m">{p, q}</span> immediately if one is in <span class="m">F</span> and the other is not. Repeatedly mark unmarked <span class="m">{p, q}</span> whenever <span class="m">{δ(p, a), δ(q, a)}</span> is already marked for some <span class="m">a ∈ Σ</span>. Remaining unmarked pairs when no new mark occurs are equivalent and merged.</p>
 </details></article>
 <h2>Unit II: Regular Expressions, Kleene’s Theorem, Arden &amp; Properties</h2>
+<p class="hint">Slide Decks &amp; Exercises (toc_unit-2 86p RE/Kleene/Elimination/Arden/Pumping &amp; 8_FA_out Moore/Mealy Ex 2.34–2.44): <a class="xr" href="ppt.html#unit2">ppt.html → Unit II · RE &amp; FAs (U2-Q1…U2-Q9) ↗</a></p>
 <article class="q" id="S5"><h3><span class="qn">S5</span>Regular Expressions: Definition, Precedence &amp; 12 Algebraic Laws<span class="tag">UNIT II</span></h3>
 <p class="asked"><i class="lbl">Syllabus:</i> RE Definition · Operators &amp; Precedence · Algebraic Laws for Regular Expressions</p>
 <p><b class="lbl">Inductive Definition:</b> Over alphabet <span class="m">Σ</span>: (1) <span class="m">∅</span> (language <span class="m">∅</span>), <span class="m">ε</span> (language <span class="m">{ε}</span>), and every <span class="m">a ∈ Σ</span> (language <span class="m">{a}</span>) are REs. (2) If <span class="m">R, S</span> are REs, then <span class="m">(R + S)</span> (union), <span class="m">(RS)</span> (concatenation), and <span class="m">(R*)</span> (Kleene closure) are REs.</p>
@@ -1370,6 +1380,7 @@ Step 4 (Apply Arden since ε ∉ L(1 + 01*0)): q₀ = ε(1 + 01*0)* = (1 + 01*0)
 <tr><td><b>Mealy → Moore</b></td><td>Split each state <span class="m">q</span> into <span class="m">(q, b)</span> for every distinct output symbol <span class="m">b ∈ Δ</span> appearing on arcs <i>entering</i> <span class="m">q</span>; set <span class="m">λ′(q, b) = b</span> and <span class="m">δ′((q, b), a) = (δ(q,a), λ(q,a))</span>. If start state needs no preset or zero-output, pick any <span class="m">(q₀, b₀)</span> or add dedicated initial state <span class="m">q₀′</span> outputting <span class="m">ε</span>/<span class="m">λ₀</span>.</td><td><span class="m">|Q<sub>Moore</sub>| ≤ |Q<sub>Mealy</sub>| · |Δ| + 1</span></td></tr></table></div>
 </article>
 <h2>Unit III: Context-Free Grammars, Simplification, Normal Forms &amp; PDA</h2>
+<p class="hint">Slide Decks &amp; Textbook Exercises (Classification/CFG/Normal-Forms &amp; 7. CFL_ / 8. CNF_GNF Ex 4.1–4.41 + Fig. 4.14 Two-Stack PDA): <a class="xr" href="ppt.html#unit3">ppt.html → Unit III · CFG &amp; CFL (U3-Q1…U3-Q7) ↗</a></p>
 <article class="q" id="S9"><h3><span class="qn">S9</span>CFGs, LMD/RMD, Derivation Trees &amp; Ambiguous → Unambiguous CFG<span class="tag">UNIT III</span></h3>
 <p class="asked"><i class="lbl">Syllabus:</i> CFG Definition &amp; Derivations · Derivation Trees · Ambiguity, Inherent Ambiguity &amp; Disambiguation (<a class="xr" href="#B1">B1</a>–<a class="xr" href="#B3">B3</a>, <a class="xr" href="#B6">B6</a>)</p>
 <p><b class="lbl">Formalities:</b> In CFG <span class="m">G = (V, T, P, S)</span>, replacing the leftmost non-terminal at each step yields a <b>Leftmost Derivation (LMD, <span class="m">⇒<sub>lm</sub></span>)</b>; replacing the rightmost yields an <b>RMD (<span class="m">⇒<sub>rm</sub></span>)</b>. Reading leaves of a derivation tree left-to-right gives its <b>yield</b>. Theorem: <span class="m">w ∈ L(G) ⇔ ∃ parse tree ⇔ ∃ LMD ⇔ ∃ RMD</span>.</p>
@@ -1468,6 +1479,7 @@ Empty Stack: N(P) = { w ∈ Σ* : (q₀, w, Z₀) ⊢* (p, ε, ε) for some p �
 <figure class="fig"><figcaption><b class="lbl">Figure S13.</b> Equivalence of Two-Stack PDA and Turing Machine: Stack 1 stores the tape left of the head; Stack 2 stores the current symbol and right tape.</figcaption><div class="sw"><svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-stack PDA simulating a Turing Machine tape" style="min-width:500px;max-width:740px;margin:0 auto"><defs><marker id="ts-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A3A6B"/></marker></defs><text x="320" y="22" font-size="12" font-weight="700" fill="#8B1A1A" text-anchor="middle" font-family="Courier Prime,monospace">Simulated TM Tape:  a₁  a₂  [b₁]  b₂  b₃  ⊔</text><rect x="238" y="34" width="164" height="36" rx="4" fill="#FAF5E6" stroke="#1A3A6B" stroke-width="1.6"/><text x="320" y="57" font-size="12" font-weight="700" fill="#1A3A6B" text-anchor="middle" font-family="Courier Prime,monospace">Finite Control (q)</text><rect x="34" y="102" width="216" height="72" rx="3" fill="#E6ECF5" stroke="#1A3A6B" stroke-width="1.4"/><text x="142" y="122" font-size="11" font-weight="700" fill="#1A3A6B" text-anchor="middle" font-family="Courier Prime,monospace">Stack 1 (Left Tape)</text><text x="142" y="142" font-size="11" fill="#3B2A1A" text-anchor="middle" font-family="Courier Prime,monospace">Top → a₂, a₁, Z₀</text><text x="142" y="160" font-size="10" fill="#6A543E" text-anchor="middle" font-family="Lora,serif">Move Left: pop Stack 1 → push Stack 2</text><rect x="390" y="102" width="216" height="72" rx="3" fill="#E6EFE7" stroke="#1A5C5C" stroke-width="1.4"/><text x="498" y="122" font-size="11" font-weight="700" fill="#1A5C5C" text-anchor="middle" font-family="Courier Prime,monospace">Stack 2 (Head + Right)</text><text x="498" y="142" font-size="11" fill="#3B2A1A" text-anchor="middle" font-family="Courier Prime,monospace">Top → b₁, b₂, b₃, Z₀</text><text x="498" y="160" font-size="10" fill="#6A543E" text-anchor="middle" font-family="Lora,serif">Move Right: pop Stack 2 → push Stack 1</text><line x1="255" y1="70" x2="165" y2="100" stroke="#1A3A6B" stroke-width="1.5" marker-end="url(#ts-arr)"/><line x1="385" y1="70" x2="475" y2="100" stroke="#1A3A6B" stroke-width="1.5" marker-end="url(#ts-arr)"/></svg></div></figure>
 </details></article>
 <h2>Unit IV: Turing Machines, Undecidability, MPCP &amp; Recursive Functions</h2>
+<p class="hint">Slide Decks &amp; Sipser TM Examples (TM_P1 0ⁿ1ⁿ / equal-0/1 &amp; turing2_examples M₁–M₄ + 22-step ID trace): <a class="xr" href="ppt.html#unit4">ppt.html → Unit IV · TM (U4-Q1…U4-Q7) ↗</a></p>
 <article class="q" id="S14"><h3><span class="qn">S14</span>Turing Machine Model, Instantaneous Descriptions &amp; Variants<span class="tag">UNIT IV</span></h3>
 <p class="asked"><i class="lbl">Syllabus:</i> TM Basic Model &amp; Representation · ID · Language Acceptance · Variants (<a class="xr" href="#D1">D1</a>–<a class="xr" href="#D3">D3</a>, <a class="xr" href="#D8">D8</a>)</p>
 <p><b class="lbl">7-Tuple Specification:</b> <span class="m">M = (Q, Σ, Γ, δ, q₀, ⊔, F)</span> where <span class="m">Σ ⊂ Γ</span> (tape alphabet), <span class="m">⊔ ∈ Γ \ Σ</span> is the blank symbol, and partial transition function <span class="m">δ : Q × Γ → Q × Γ × {L, R}</span>.</p>
@@ -1732,7 +1744,7 @@ Tree 2:  S( a, B( a, B( b, S( b, A(a) ) ), B(b) ) )</pre><p>In Tree 1 the first 
 </section>
 </main>
 <p class="qs-empty" id="qse">No matching entries in this section. Try switching tabs or clearing your filter.</p>
-<footer>— End of Manuscript · Compiled from BCS-252 (2023, 2024, 2025) &amp; BCS-213 (2025–26) · Units I–IV &amp; Neso Academy Compendium —</footer>
+<footer>— End of Manuscript · Compiled from BCS-252 (2023, 2024, 2025) &amp; BCS-213 (2025–26) · Units I–IV &amp; Neso Academy Compendium · <a href="ppt.html">Open Companion Slide &amp; Textbook Compendium (ppt.html) ↗</a> —</footer>
 </div>
 <button type="button" class="to-top" id="toTop" aria-label="Back to top">↑ Top</button>
 <script>
